@@ -25,16 +25,55 @@
 
     </article>
 
+    <!-- Browse View START -->
     <article id="browseView" class="view hidden">
-        <section id="filter">
-            <p></p>
-        </section>
-
-        <section id="products">
-
-
-        </section>
+        <div id="browseLayout">
+            <section id="filter">
+                <h2>Departments</h2>
+    
+                <h3 class="accordion">Name</h3>
+                <div class="departmentName">
+                    <input type="text" id="nameFilter">
+                </div>
+    
+                <h3 class="accordion">Category</h3>
+                <ul id="categoryFilter">
+    
+                </ul>
+    
+                <h3 class="accordion">Rating</h3>
+                <ul id="ratingFilter" class="ratingList">
+                    <li><input type="checkbox" name="rating" value="1">★</li>
+                    <li><input type="checkbox" name="rating" value="2">★★</li>
+                    <li><input type="checkbox" name="rating" value="3">★★★</li>
+                    <li><input type="checkbox" name="rating" value="4">★★★★</li>
+                    <li><input type="checkbox" name="rating" value="5">★★★★★</li>
+                </ul>
+    
+                <h3 class="accordion">Price</h3>
+                <div>
+                    <input type="checkbox" id="underCheck"> Under <input type="number" id="underPrice"><br>
+                    <input type="checkbox" id="overCheck"> Over <input type="number" id="overPrice">
+                </div>
+            </section>
+            <!-- Sort Box with 3 categories -->
+            <section id="sortBox">
+                <span>Sort</span>
+                <select id="sortOptions">
+                    <option value="name">Product Name</option>
+                    <option value="price">Price</option>
+                    <option value="category">Category</option>
+                </select>
+                <button type="button" id="clearFiltersBtn">Clear All</button>
+                <br><br>
+                <div>Results</div><br>
+                <p id="noMatchesMsg" class="hidden">No products found - Try again</p>
+    
+                <section id="products"></section>
+            </section>
+        </div>
     </article>
+    <!-- End of BROWSE View -->
 
     <!-- singleProductView HTML is done from assignment2.js -->
     <article id="singleProductView" class="view hidden">

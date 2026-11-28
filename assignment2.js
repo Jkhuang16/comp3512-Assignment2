@@ -53,23 +53,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     //Adding Event Listeners to header navigation bar for LOGO, HOME, BROWSE, CART
-    document.querySelector("#linkLogo").addEventListener("click", () => {
-        showView("homeView");
-    });
-    //HOME view
-    document.querySelector("#linkHome").addEventListener("click", () => {
-        showView("homeView");
-    });
-    //BROWSE view
-    document.querySelector("#linkBrowse").addEventListener("click", () => {
-        showView("browseView");
-    });
-    //SHOPPING CART view
-    document.querySelector("#linkCart").addEventListener("click", () => {
-        showView("shoppingCartView");
-        displayShoppingCart();
+        document.querySelector("#linkLogo").addEventListener("click", () => {
+            showView("homeView");
+        });
+        //HOME view
+        document.querySelector("#linkHome").addEventListener("click", () => {
+            showView("homeView");
+        });
+        //BROWSE view
+        document.querySelector("#linkBrowse").addEventListener("click", () => {
+            showView("browseView");
+        });
+        //SHOPPING CART view
+        document.querySelector("#linkCart").addEventListener("click", () => {
+            showView("shoppingCartView");
+            displayShoppingCart();
 
-    });
+        });
 
     //About Us Dialog/Popup - Adding popup and close
     const aboutBtn = document.querySelector("#about");
@@ -120,31 +120,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         //Using delegation to handle click events for productSquare
-    productSquare.addEventListener("click", (e) => {
-        //Verify user has clicked on image 
-        if (e.target && e.target.nodeName === "IMG") {
-            //  {"id": 1,}
-            const clickedId = Number(e.target.dataset.id); 
-            const match = products.find(p => p.id === clickedId);
-            if (match) {
-                //Show single product information
-                showSingleProduct(match);
-                showView("singleProductView");
+        productSquare.addEventListener("click", (e) => {
+            //Verify user has clicked on image 
+            if (e.target && e.target.nodeName === "IMG") {
+                //  {"id": 1,}
+                const clickedId = Number(e.target.dataset.id);
+                const match = products.find(p => p.id === clickedId);
+                if (match) {
+                    //Show single product information
+                    showSingleProduct(match);
+                    showView("singleProductView");
+                }
             }
-        }
 
-        //Verify user has clicked on a button
-        if (e.target && e.target.nodeName === "BUTTON") {
-            const clickedId = e.target.dataset.id;
-            alert("Add to cart product ID: " + clickedId);
-        }
-    });
-
+            //Verify user has clicked on a button
+            if (e.target && e.target.nodeName === "BUTTON") {
+                const clickedId = e.target.dataset.id;
+                alert("Add to cart product ID: " + clickedId);
+            }
+        });
     }
-
-    
-
-    
 
     //Displaying Single Product View using mostly JS and minimal HTML
     function showSingleProduct(product) {
@@ -443,6 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return img;
     }
 
+    //function to display the cart 
     function displayShoppingCart() {
         /* Shopping Cart Items List Section */
         const list = document.querySelector("#shoppingCartList");
