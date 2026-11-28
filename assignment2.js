@@ -525,25 +525,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const method = document.querySelector("#shippingMethod").value;
         const dest = document.querySelector("#shippingDest").value;
         let shipping = 0;
-        if (merchandise > 500 || merchandise == 0) {
+        if (merchandise > 500 || merchandise === 0) {
             shipping = 0;
-        } else if (method == "standard" && dest == "CA") {
+        } else if (method === "standard" && dest === "CA") {
             shipping = 10;
-        } else if (method == "standard" && dest == "US") {
+        } else if (method === "standard" && dest === "US") {
             shipping = 15;
-        } else if (method == "standard" && dest == "INT") {
+        } else if (method === "standard" && dest === "INT") {
             shipping = 20;
-        } else if (method == "express" && dest == "CA") {
+        } else if (method === "express" && dest === "CA") {
             shipping = 25;
-        } else if (method == "express" && dest == "US") {
+        } else if (method === "express" && dest === "US") {
             shipping = 25;
-        } else if (method == "express" && dest == "INT") {
+        } else if (method === "express" && dest === "INT") {
             shipping = 30;
-        } else if (method == "priority" && dest == "CA") {
+        } else if (method === "priority" && dest == "CA") {
             shipping = 35;
-        } else if (method == "priority" && dest == "US") {
+        } else if (method === "priority" && dest === "US") {
             shipping = 50;
-        } else if (method == "priority" && dest == "INT") {
+        } else if (method === "priority" && dest === "INT") {
             shipping = 50;
         };
         shippingCost.textContent = "$" + shipping.toFixed(2);
