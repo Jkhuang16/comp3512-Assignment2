@@ -32,8 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 products = data.products;
                 //save fetrched data in local storage
                 localStorage.setItem("products", JSON.stringify(products));
-
-                // Display the product cards now that data is ready
                 displayProducts(products);
             })
             .catch(err => console.error("URL Fetch Failed: ", err));
@@ -462,6 +460,7 @@ document.addEventListener("DOMContentLoaded", () => {
             checkoutBtn.classList.add("hidden");
             shippingChoices.classList.add("hidden");
         }else{
+            emptyCart.classList.add("hidden");
             checkoutBtn.classList.remove("hidden");
             shippingChoices.classList.remove("hidden");
         }
