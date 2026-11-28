@@ -1,10 +1,45 @@
-import config from './data-minifed.json' with { type: 'json' };
+const url = `https://dummyjson.com/products?limit=100`;
 
 document.addEventListener("DOMContentLoaded", () => {
-
+    
     const shoppingCart = [];
     let itemsInCart = 0;
     let cartDollarValue = 0;
+
+    //Handling Data from URL
+    let products = [];
+    //Retrieve from local storage
+    const localProducts = JSON.parse(localStorage.getItem("products"));
+    if (localProducts) {
+        products = localProducts;
+        displayProducts(products);
+    } else {
+        //retrieve the data from web API
+        fetch(url)
+            .then( response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    return Promise.reject({
+                        status: response.status,
+                        statusText: response.statusText
+                    });
+                }
+            })
+            .then(data => {
+                console.log(data);
+                //store data from products
+                products = data.products;
+                //save fetrched data in local storage
+                localStorage.setItem("products", JSON.stringify(products));
+
+                // Display the product cards now that data is ready
+                displayProducts(products);
+            })
+            .catch(err => console.error("URL Fetch Failed: ", err));
+    }
+    //End of handling data
+
 
     //Swapping different views
     function showView(selectedView) {
@@ -49,46 +84,44 @@ document.addEventListener("DOMContentLoaded", () => {
         aboutBtn.close();
     });
 
+    function displayProducts(products) {
+        //Target HTML element of id=products
+        const productSquare = document.querySelector("#products");
 
-    //Target HTML element of id=products
-    const productSquare = document.querySelector("#products");
-    //Gets products from config
-    const products = config.products;
+        //looping through products 
+        for (let eachProduct of products) {
+            //Main cards
+            const card = document.createElement("div");
+            card.classList.add("product-card");
 
-    //looping through products from config
-    for(let eachProduct of products){
-        //Main cards
-        const card = document.createElement("div");
-        card.classList.add("product-card");
+            //Title
+            const title = document.createElement("p");
+            title.textContent = eachProduct.title;
 
-        //Title
-        const title = document.createElement("p");
-        title.textContent = eachProduct.title;
+            //Price to 2 decimal points
+            const price = document.createElement("p");
+            price.textContent = "$" + eachProduct.price.toFixed(2);
 
-        //Price to 2 decimal points
-        const price = document.createElement("p");
-        price.textContent = "$" + eachProduct.price.toFixed(2);
+            //Thumbnail image
+            const img = createThumbnail(eachProduct.thumbnail, eachProduct.title);
+            img.dataset.id = eachProduct.id;
 
-        //Thumbnail image
-        const img = createThumbnail(eachProduct.thumbnail, eachProduct.title);
-        img.dataset.id = eachProduct.id;
+            //Add to Cart button
+            const btn = document.createElement("button");
+            btn.textContent = "+";
+            btn.dataset.id = eachProduct.id;
 
-        //Add to Cart button
-        const btn = document.createElement("button");
-        btn.textContent = "+";
-        btn.dataset.id = eachProduct.id;
+            //Adding details to each card
+            card.appendChild(img);
+            card.appendChild(title);
+            card.appendChild(price);
+            card.appendChild(btn);
 
-        //Adding details to each card
-        card.appendChild(img);
-        card.appendChild(title);
-        card.appendChild(price);
-        card.appendChild(btn);
+            //Adding each card into productSquare
+            productSquare.appendChild(card);
+        }
 
-        //Adding each card into productSquare
-        productSquare.appendChild(card);
-    }
-
-    //Using delegation to handle click events for productSquare
+        //Using delegation to handle click events for productSquare
     productSquare.addEventListener("click", (e) => {
         //Verify user has clicked on image 
         if (e.target && e.target.nodeName === "IMG") {
@@ -108,6 +141,10 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Add to cart product ID: " + clickedId);
         }
     });
+
+    }
+
+    
 
     
 
@@ -525,6 +562,5 @@ document.addEventListener("DOMContentLoaded", () => {
         const total = merchandise + shipping + tax;
         totalAmount.textContent = "$" + total.toFixed(2);
     }
-
 
 })
