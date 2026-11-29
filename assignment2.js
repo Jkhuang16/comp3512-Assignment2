@@ -413,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return stars;
     }
 
-       // helper function to create list <span> element
+    // helper function to create list <span> element
     function createSpan(content, className) {
         const span = document.createElement("span");
         span.appendChild(content);
@@ -467,6 +467,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // add delete button to <li>
             const deleteBtn = createDeleteBtn("delete")
+            deleteBtn.dataset.id = item.id
+            deleteBtn.addEventListener("click", deleteItem)
             li.appendChild(deleteBtn);
 
             // add thumbnail to <li> (***** add classname later for styling *****)
@@ -507,7 +509,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // Function to calculate the total
+    // function to delete item
+    function deleteItem(e) {
+        let id;
+        
+        // when user click delete <button>
+        if (e.target.nodeName.toLowerCase() == "button")
+            id = e.target.dataset.id;
+
+        // find item with matching id. Splice taken from https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice
+        let foundItem = 0;
+        let removeTitle = "";
+        for (let item of shoppingCart) {
+            if(item.id == id){
+                removeTitle = item.title;
+                shoppingCart.splice(foundItem, 1);
+                break;
+            } else {
+                foundItem++;
+            }
+        }
+
+        displayShoppingCart();
+        calcTotal();
+        snackBarHandler(`You've removed ${removeTitle} from the cart!`);
+    }
+
+    // function to calculate the total
     function calcTotal() {
         const merchandiseAmount = document.querySelector("#merchandiseAmount");
         const shippingCost = document.querySelector("#shippingCost");
