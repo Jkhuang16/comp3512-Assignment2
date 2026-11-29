@@ -109,6 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
         aboutBtn.close();
     });
 
+    //function to display the prodcuts in the Browse view, with name, price, image, and + cart button
     function displayProducts(products) {
         //Target HTML element of id=products
         const productSquare = document.querySelector("#products");
@@ -203,6 +204,41 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
    
+    // helper function to sort the passed in array by name, price, or category
+    function sortProducts(productArray) {
+        const sortOptions = document.querySelector("#sortOptions").value;
+        productArray.sort((a, b) => {
+            //sorting by name
+            if (sortOptions == "name") {
+                if (a.title.toLowerCase() < b.title.toLowerCase()) {
+                    return -1;
+                } else if (a.title.toLowerCase() > b.title.toLowerCase()) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            //sorting by price    
+            } else if (sortOptions == "price") {
+                if (a.price < b.price) {
+                    return -1;
+                } else if (a.price > b.price) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            //sorting by category    
+            } else if (sortOptions == "category") {
+                if (a.category < b.category) {
+                    return -1;
+                } else if (a.category > b.category) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            }
+        });
+    }
+
     //function to filter products with name, category, rating, price
     function filterProducts() {
         //NAME - take name input and converts it to lower caser to be checked against later
@@ -275,12 +311,43 @@ document.addEventListener("DOMContentLoaded", () => {
             noMatchesMsg.classList.add("hidden");
         }
 
+        sortProducts(filteredProducts);
         displayProducts(filteredProducts);
     }
-    //adding event listeners to the filters in Browse View
-     const filter = document.querySelector("#filter");
-     filter.addEventListener("change", filterProducts);
 
+    //adding change eventListener to the filters in Browse View
+    const filter = document.querySelector("#filter");
+    filter.addEventListener("change", filterProducts);
+    //adding change eventListener to the drop down sort in Browse View
+    const sortOptions = document.querySelector("#sortOptions"); 
+    sortOptions.addEventListener("change", filterProducts);
+
+    //adding click eventListener to the Clear All button for filters in Browse View
+    const clearFiltersBtn = document.querySelector("#clearFiltersBtn");
+    //click will clear name, catergory, ratings, and price filter
+    // #nameFilter - #categoryFilter input - #ratingFilter input 
+    // PRICE: #underCheck - #overCheck - #underPrice - #overPrice
+    clearFiltersBtn.addEventListener("click", () => {
+        //clear NAME
+        const name = document.querySelector("#nameFilter");
+        name.value = "";
+        //clear CATEGORY
+        const category = document.querySelectorAll("#categoryFilter input");
+        category.forEach(p => p.checked = false);
+        //clear RATING
+        const rating = document.querySelectorAll("ratingFilter input")
+        rating.forEach(p => p.checked = false);
+        //clear all PRICE
+        document.querySelector("#underCheck").checked = false;
+        document.querySelector("#overCheck").checked = false;
+        document.querySelector("#underPrice").value = "";
+        document.querySelector("#overPrice").value = "";
+
+        //filter products again after clearing filters;
+        filterProducts();
+    });
+
+    
     //Displaying Single Product View using mostly JS and minimal HTML
     function showSingleProduct(product) {
         //show singleView and remove any children elements to only show a single product at a time, otherwise kept showing multiple items
@@ -426,7 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
         displayShoppingCart();
         snackBarHandler(`You've added ${quantity} ${product.title} to the cart!`);
     }
-    //End of CART VIEW
+
 
     //function to show a message (5s) to user displaying what they've added to the cart
     function snackBarHandler(message){
@@ -592,6 +659,7 @@ document.addEventListener("DOMContentLoaded", () => {
         img.alt = alt;
         return img;
     }
+  
 
     //function to display the cart 
     function displayShoppingCart() {
@@ -734,4 +802,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const total = merchandise + shipping + tax;
         totalAmount.textContent = "$" + total.toFixed(2);
     }
+
+
 })
