@@ -2,7 +2,7 @@ const url = `https://dummyjson.com/products?limit=100`;
 
 document.addEventListener("DOMContentLoaded", () => {
     
-    let shoppingCart = retrieveStorage();
+    let shoppingCart = [];
     let itemsInCart = 0;
     let cartDollarValue = 0;
 
@@ -41,21 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
             .catch(err => console.error("URL Fetch Failed: ", err));
     }
     //End of handling data
-
-    // retrieve from storage or return empty array if doesn't exist
-    function retrieveStorage() {
-        return JSON.parse(localStorage.getItem('shoppingCart')) || [];
-    }
-
-    // update storage with revised collection
-    function updateStorage() {
-        localStorage.setItem('shoppingCart', JSON.stringify(shoppingCart));
-    }
-
-    // removes collection from storage
-    function removeStorage() {
-        localStorage.removeItem('shoppingCart');
-    }
 
     //Swapping different views
     function showView(selectedView) {
@@ -108,7 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
         shoppingCart = [];
-        removeStorage();       
         shoppingCart.splice(0, shoppingCart.length);
         itemsInCart = 0;
         cartDollarValue = 0;
@@ -512,7 +496,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const newItem = new CartItem(product.id, product.title, product.price, quantity, product.thumbnail);
             shoppingCart.push(newItem);
         }
-        updateStorage();
 
         //increse items and dollar value - a running global variable
         itemsInCart += quantity;
@@ -771,14 +754,18 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let item of shoppingCart) {
             if(item.id == id){
                 removeTitle = item.title;
+                //decrease items and dollar value - a running global variable
+                itemsInCart -= item.quantity;
+                cartDollarValue -= item.price * item.quantity;
                 shoppingCart.splice(foundItem, 1);
                 break;
             } else {
                 foundItem++;
             }
         }
-        
-
+        //updating total cart number in header
+        const cartCounter = document.querySelector("#cartCounter");
+        cartCounter.textContent = itemsInCart;
         displayShoppingCart();
         calcTotal();
         snackBarHandler(`You've removed ${removeTitle} from the cart!`);
