@@ -2,7 +2,7 @@ const url = `https://dummyjson.com/products?limit=100`;
 
 document.addEventListener("DOMContentLoaded", () => {
     
-    const shoppingCart = [];
+    let shoppingCart = retrieveStorage();
     let itemsInCart = 0;
     let cartDollarValue = 0;
 
@@ -42,6 +42,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     //End of handling data
 
+    // retrieve from storage or return empty array if doesn't exist
+    function retrieveStorage() {
+        return JSON.parse(localStorage.getItem('shoppingCart')) || [];
+    }
+
+    // update storage with revised collection
+    function updateStorage() {
+        localStorage.setItem('shoppingCart', JSON.stringify(shoppingCart));
+    }
+
+    // removes collection from storage
+    function removeStorage() {
+        localStorage.removeItem('shoppingCart');
+    }
 
     //Swapping different views
     function showView(selectedView) {
@@ -93,7 +107,8 @@ document.addEventListener("DOMContentLoaded", () => {
             snackBarHandler("Please choose a shipping method and destination.")
             return;
         }
-        
+        shoppingCart = [];
+        removeStorage();       
         shoppingCart.splice(0, shoppingCart.length);
         itemsInCart = 0;
         cartDollarValue = 0;
@@ -497,6 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const newItem = new CartItem(product.id, product.title, product.price, quantity, product.thumbnail);
             shoppingCart.push(newItem);
         }
+        updateStorage();
 
         //increse items and dollar value - a running global variable
         itemsInCart += quantity;
@@ -761,6 +777,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 foundItem++;
             }
         }
+        
 
         displayShoppingCart();
         calcTotal();
