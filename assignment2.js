@@ -14,8 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
         products = localProducts;
         populateCategories(products);
         displayProducts(products);
+        displayProducts(products.slice(0, 4), "featuredProducts")
     } else {
-        //retrieve the data from web API
+        //retrieve the data from web API. Slice method learnt from https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice
         fetch(url)
             .then( response => {
                 if (response.ok) {
@@ -35,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 localStorage.setItem("products", JSON.stringify(products));
                 populateCategories(products);
                 displayProducts(products);
+                displayProducts(products.slice(0, 4), "featuredProducts")
             })
             .catch(err => console.error("URL Fetch Failed: ", err));
     }
@@ -105,19 +107,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     //About Us Dialog/Popup - Adding popup and close
     const aboutBtn = document.querySelector("#about");
-    //adding eventListenere to About popup to open
+
     document.querySelector("#linkAbout").addEventListener("click", () => {
         aboutBtn.showModal();
     });
-    //adding eventListenere to About popup to close 
+
     document.querySelector("#closeAbout").addEventListener("click", () => {
         aboutBtn.close();
     });
 
     //function to display the prodcuts in the Browse view, with name, price, image, and + cart button
-    function displayProducts(products) {
+    function displayProducts(products, targetID = "products") {
         //Target HTML element of id=products
-        const productSquare = document.querySelector("#products");
+        const productSquare = document.querySelector("#"+ targetID);
         productSquare.replaceChildren();
 
         //looping through products 
@@ -153,33 +155,6 @@ document.addEventListener("DOMContentLoaded", () => {
             productSquare.appendChild(card);
         }
     }
-
-    //Using delegation to handle click events for productSquare
-    const productSquare = document.querySelector("#products")
-    productSquare.addEventListener("click", (e) => {
-        //Verify user has clicked on image 
-        if (e.target && e.target.nodeName === "IMG") {
-            //  {"id": 1,}
-            const clickedId = Number(e.target.dataset.id);
-            const match = products.find(p => p.id === clickedId);
-            if (match) {
-                //Show single product information
-                showSingleProduct(match);
-                showView("singleProductView");
-            }
-        }
-
-        //Verify user has clicked on a button
-        if (e.target && e.target.nodeName === "BUTTON") {
-            const clickedId = Number(e.target.dataset.id);
-            // alert("Add to cart product ID: " + clickedId);
-            const match = products.find(p => p.id === clickedId);
-            if (match) {
-                updateItemInfo(match, 1);
-            }
-        }
-    });
-
 
     //function to dynamically populate the categories list in Browse View
     function populateCategories(productList) {
@@ -354,21 +329,37 @@ document.addEventListener("DOMContentLoaded", () => {
         filterProducts();
     });
 
-    //Adding accordion style function to filters in Browse View
-    const name = document.querySelector("#nameHeader");
-    name.addEventListener("click", () => {
-        document.querySelector("#nameFilter").classList.toggle("hidden")});
-    const category = document.querySelector("#categoryHeader");
-    category.addEventListener("click", () => {
-        document.querySelector("#categoryFilter").classList.toggle("hidden")});
-    const rating = document.querySelector("#ratingHeader");
-    rating.addEventListener("click", () => {
-        document.querySelector("#ratingFilter").classList.toggle("hidden")});
-    const price = document.querySelector("#priceHeader");
-    price.addEventListener("click", () => {
-        document.querySelector("#priceFilter").classList.toggle("hidden")});
+    //Using delegation to handle click events for productSquare and featureProducts
+    const productSquare = document.querySelector("#products")
+    const featuredProducts = document.querySelector("#featuredProducts");
+    productSquare.addEventListener("click", productClick);
+    featuredProducts.addEventListener("click", productClick);
 
+    // Function to handle clicking on products
+    function productClick(e) {
+        //Verify user has clicked on image 
+        if (e.target && e.target.nodeName === "IMG") {
+            //  {"id": 1,}
+            const clickedId = Number(e.target.dataset.id);
+            const match = products.find(p => p.id === clickedId);
+            if (match) {
+                //Show single product information
+                showSingleProduct(match);
+                showView("singleProductView");
+            }
+        }
 
+        //Verify user has clicked on a button
+        if (e.target && e.target.nodeName === "BUTTON") {
+            const clickedId = Number(e.target.dataset.id);
+            // alert("Add to cart product ID: " + clickedId);
+            const match = products.find(p => p.id === clickedId);
+            if (match) {
+                updateItemInfo(match, 1);
+            }
+        }
+    }
+    
     //Displaying Single Product View using mostly JS and minimal HTML
     function showSingleProduct(product) {
         //show singleView and remove any children elements to only show a single product at a time, otherwise kept showing multiple items
@@ -569,7 +560,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const reviewerDetails = document.createElement("h4");
             reviewerDetails.textContent = `${eachItem.reviewerName} Email: ${eachItem.reviewerEmail}`;
             
-            //creating date element and formatting 
+            //creating date element and formatting according to Intl.DateTimeFormat
+
             const date = document.createElement("p");
             let getDate = new Date(eachItem.date);
             date.textContent = getDate.toLocaleDateString();
