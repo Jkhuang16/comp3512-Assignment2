@@ -147,31 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
             //Adding each card into productSquare
             productSquare.appendChild(card);
         }
-
-        //Using delegation to handle click events for productSquare
-        productSquare.addEventListener("click", (e) => {
-            //Verify user has clicked on image 
-            if (e.target && e.target.nodeName === "IMG") {
-                //  {"id": 1,}
-                const clickedId = Number(e.target.dataset.id);
-                const match = products.find(p => p.id === clickedId);
-                if (match) {
-                    //Show single product information
-                    showSingleProduct(match);
-                    showView("singleProductView");
-                }
-            }
-
-            //Verify user has clicked on a button
-            if (e.target && e.target.nodeName === "BUTTON") {
-                const clickedId = Number(e.target.dataset.id);
-                // alert("Add to cart product ID: " + clickedId);
-                const match = products.find(p => p.id === clickedId);
-                if (match) {
-                    updateItemInfo(match, 1);
-                }
-            }
-        });
     }
 
     //function to dynamically populate the categories list in Browse View
@@ -335,7 +310,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const category = document.querySelectorAll("#categoryFilter input");
         category.forEach(p => p.checked = false);
         //clear RATING
-        const rating = document.querySelectorAll("ratingFilter input")
+        const rating = document.querySelectorAll("#ratingFilter input")
         rating.forEach(p => p.checked = false);
         //clear all PRICE
         document.querySelector("#underCheck").checked = false;
@@ -345,6 +320,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
         //filter products again after clearing filters;
         filterProducts();
+    });
+
+    //Using delegation to handle click events for productSquare
+    const productSquare = document.querySelector("#products")
+    productSquare.addEventListener("click", (e) => {
+        //Verify user has clicked on image 
+        if (e.target && e.target.nodeName === "IMG") {
+            //  {"id": 1,}
+            const clickedId = Number(e.target.dataset.id);
+            const match = products.find(p => p.id === clickedId);
+            if (match) {
+                //Show single product information
+                showSingleProduct(match);
+                showView("singleProductView");
+            }
+        }
+
+        //Verify user has clicked on a button
+        if (e.target && e.target.nodeName === "BUTTON") {
+            const clickedId = Number(e.target.dataset.id);
+            // alert("Add to cart product ID: " + clickedId);
+            const match = products.find(p => p.id === clickedId);
+            if (match) {
+                updateItemInfo(match, 1);
+            }
+        }
     });
 
     
