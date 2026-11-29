@@ -105,11 +105,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     //About Us Dialog/Popup - Adding popup and close
     const aboutBtn = document.querySelector("#about");
-
+    //adding eventListenere to About popup to open
     document.querySelector("#linkAbout").addEventListener("click", () => {
         aboutBtn.showModal();
     });
-
+    //adding eventListenere to About popup to close 
     document.querySelector("#closeAbout").addEventListener("click", () => {
         aboutBtn.close();
     });
