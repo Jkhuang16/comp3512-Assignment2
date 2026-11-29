@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
     method.addEventListener("change", calcTotal);
     dest.addEventListener("change", calcTotal);
     
-    // check out button handling
+    // checkout button handling
     document.querySelector("#checkoutBtn").addEventListener("click", () => {
         // checks if user selected shipping choices
         if (method.value === "" || dest.value === "") {
@@ -163,8 +163,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             //Verify user has clicked on a button
             if (e.target && e.target.nodeName === "BUTTON") {
-                const clickedId = e.target.dataset.id;
-                alert("Add to cart product ID: " + clickedId);
+                const clickedId = Number(e.target.dataset.id);
+                // alert("Add to cart product ID: " + clickedId);
+                const match = products.find(p => p.id === clickedId);
+                if (match) {
+                    updateItemInfo(match, 1);
+                }
             }
         });
     }
@@ -385,39 +389,44 @@ document.addEventListener("DOMContentLoaded", () => {
         const addToCartBtn = document.createElement("button");
         addToCartBtn.textContent = "+ Add to Cart";
 
-        //add to cart button event listener and adding quantity, price, total items 
+        //add to cart button event listener
         addToCartBtn.addEventListener("click", () =>{
             let addedQuantity = Number(quantityInput.value);
-            //check if item is in shopping cart to prevent duplicate items in cart
-            let foundItem = null;
-            for(let eachItem of shoppingCart){
-                if(eachItem.id == product.id){
-                    foundItem = eachItem;
-                    break;
-                }
-            }
-            //if item in cart, increase quantity respectively, otherwise create item and add
-            if(foundItem){
-                foundItem.quantity += addedQuantity;
-            } else{
-                const newItem = new CartItem(product.id, product.title, product.price, addedQuantity, product.thumbnail);
-                shoppingCart.push(newItem);
-            }
-
-            //increse items and dollar value - a running global variable
-            itemsInCart += addedQuantity;
-            cartDollarValue += product.price * addedQuantity;
-
-            displayShoppingCart();
-            snackBarHandler(`You've added ${addedQuantity} ${product.title} to the cart!`);
-
+            updateItemInfo(product, addedQuantity);
         })
         cart.appendChild(quantityLabel);
         cart.appendChild(quantityInput);
         cart.appendChild(addToCartBtn);
         
         return cart;
-    } //End of CART VIEW
+    } 
+    
+    // function that handles adding quantity, price, total items 
+    function updateItemInfo(product, quantity){
+        //check if item is in shopping cart to prevent duplicate items in cart
+        let foundItem = null;
+        for(let eachItem of shoppingCart){
+            if(eachItem.id == product.id){
+                foundItem = eachItem;
+                break;
+            }
+        }
+        //if item in cart, increase quantity respectively, otherwise create item and add
+        if(foundItem){
+            foundItem.quantity += quantity;
+        } else{
+            const newItem = new CartItem(product.id, product.title, product.price, quantity, product.thumbnail);
+            shoppingCart.push(newItem);
+        }
+
+        //increse items and dollar value - a running global variable
+        itemsInCart += quantity;
+        cartDollarValue += product.price * quantity;
+
+        displayShoppingCart();
+        snackBarHandler(`You've added ${quantity} ${product.title} to the cart!`);
+    }
+    //End of CART VIEW
 
     //function to show a message (5s) to user displaying what they've added to the cart
     function snackBarHandler(message){
