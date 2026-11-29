@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const localProducts = JSON.parse(localStorage.getItem("products"));
     if (localProducts) {
         products = localProducts;
+        populateCategories(products);
         displayProducts(products);
     } else {
         //retrieve the data from web API
@@ -32,6 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 products = data.products;
                 //save fetrched data in local storage
                 localStorage.setItem("products", JSON.stringify(products));
+                populateCategories(products);
                 displayProducts(products);
             })
             .catch(err => console.error("URL Fetch Failed: ", err));
@@ -85,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function displayProducts(products) {
         //Target HTML element of id=products
         const productSquare = document.querySelector("#products");
+        productSquare.replaceChildren();
 
         //looping through products 
         for (let eachProduct of products) {
@@ -140,6 +143,114 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    //function to dynamically populate the categories list in Browse View
+    function populateCategories(productList) {
+        const categoryList = document.querySelector("#categoryFilter");
+        categoryList.replaceChildren();
+
+        //Check for duplicate categories and only add new ones
+        const categories = [];
+        for (let eachProduct of productList) {
+            if(!duplicateCheck(categories, eachProduct.category)){
+                categories.push(eachProduct.category);
+            }
+        } 
+        //generate a li for each category 
+        for (let eachCat of categories) {
+            const li = document.createElement("li");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.name = "category";
+            checkbox.value = eachCat;
+
+            const span = document.createElement("span");
+            span.textContent = " " + eachCat;
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            categoryList.appendChild(li);
+        }
+    }
+   
+    //function to filter products with name, category, rating, price
+    function filterProducts() {
+        //NAME - take name input and converts it to lower caser to be checked against later
+        const nameText = document.querySelector("#nameFilter").value.toLowerCase();
+        //CATEGORY - check the category(s) selected by the user and push them into a categories array
+        const selectedCategories = [];
+        const categoryBoxes = document.querySelectorAll("#categoryFilter input");
+        for (let eachBox of categoryBoxes) {
+            if (eachBox.checked) {
+                selectedCategories.push(eachBox.value);
+            }
+        }
+        //RATING - check the rating(s) selected by the user and push them into a ratings array
+        const selectedRatings = [];
+        const ratingBoxes = document.querySelectorAll("#ratingFilter input");
+        for (let eachBox of ratingBoxes) {
+            if (eachBox.checked) {
+                selectedRatings.push(Number(eachBox.value));
+            }
+        }
+        //PRICE - check price input to select if over/under is checked and the respective number to be over/under
+        const underChecked = document.querySelector("#underCheck").checked;
+        const underPrice = Number(document.querySelector("#underPrice").value);
+        const overChecked = document.querySelector("#overCheck").checked;
+        const overPrice = Number(document.querySelector("#overPrice").value);
+
+        //check every product against the chosen filters and push them into a filteredProducts array
+        const filteredProducts = [];
+        for (let eachProduct of products) {
+           // Name check
+            let nameMatch = true;
+            if (nameText) {
+                nameMatch = eachProduct.title.toLowerCase().includes(nameText);
+            }
+            //Category check
+            let categoryMatch = true;
+            //checks if a category has been selected
+            if (selectedCategories.length > 0) {
+                categoryMatch = duplicateCheck(selectedCategories, eachProduct.category);
+            }
+            //Rating check
+            let ratingMatch = true;
+            //checeks if a rating has been selected
+            if (selectedRatings.length > 0) {
+                let roundedRating = Math.round(eachProduct.rating);
+                ratingMatch = duplicateCheck(selectedRatings, roundedRating);
+            }
+            //Price check
+            let priceMatch = true; 
+            //Under price is selected and checks if price is under desired price
+            if (underChecked && underPrice > 0 && eachProduct.price >= underPrice){
+                priceMatch = false
+            }
+            //Over price is selected and checks if price is over desired price
+            if (overChecked && overPrice > 0 && eachProduct.price <= overPrice) {
+                priceMatch = false;
+            }
+            //Keep product if it matches all checks and add it to filteredProducts array to be displayed later
+            if (nameMatch && categoryMatch && ratingMatch && priceMatch) {
+                filteredProducts.push(eachProduct);
+            }
+        }
+
+        //Hide or display noMatchesMsg if there is a match or not
+        //noMatchesMsg starts off as hidden
+        const noMatchesMsg = document.querySelector("#noMatchesMsg");
+        if (filteredProducts.length == 0) {
+            noMatchesMsg.classList.remove("hidden");
+        } else {
+            noMatchesMsg.classList.add("hidden");
+        }
+
+        displayProducts(filteredProducts);
+    }
+    //adding event listeners to the filters in Browse View
+     const filter = document.querySelector("#filter");
+     filter.addEventListener("change", filterProducts);
 
     //Displaying Single Product View using mostly JS and minimal HTML
     function showSingleProduct(product) {
@@ -222,6 +333,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return singleProductsDetails;
     }
+
     
     //One cart item function
     function CartItem(id, title, price, quantity, thumbnail){
@@ -336,11 +448,10 @@ document.addEventListener("DOMContentLoaded", () => {
             reviewerDetails.textContent = `${eachItem.reviewerName} Email: ${eachItem.reviewerEmail}`;
             
             //creating date element and formatting according to Intl.DateTimeFormat
+
             const date = document.createElement("p");
-            const getDate = new Date(eachItem.date);
-            const formattedDate = new Intl.DateTimeFormat("En-US", {
-                year: "numeric", month: "short", day: "numeric"}).format(getDate);
-            date.textContent = formattedDate;
+            let getDate = new Date(eachItem.date);
+            date.textContent = getDate.toLocaleDateString();
 
             //Calling createRating function to create stars for each reviewer
             const rating = document.createElement("p");
@@ -411,6 +522,16 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
         return stars;
+    }
+    // helper function to check if an item is in an array
+    function duplicateCheck(array, item){
+        for(let eachItem of array){
+            if(eachItem == item){
+                return true;
+            }
+        }
+        return false;
+
     }
 
     // helper function to create list <span> element
@@ -585,5 +706,4 @@ document.addEventListener("DOMContentLoaded", () => {
         const total = merchandise + shipping + tax;
         totalAmount.textContent = "$" + total.toFixed(2);
     }
-
 })
