@@ -72,6 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
         displayShoppingCart();
 
     });
+
+    // Event listener for Shop Now button
+    document.querySelector("#shopNowBtn").addEventListener("click", () => {
+        showView("browseView");
+    });
     
     // shopping cart shipping and summary
     const method = document.querySelector("#shippingMethod");
