@@ -263,6 +263,10 @@ p, h3 {
     color: #ffcc00;
     margin: 0 0 0.5rem;
 }
+#banner h3{
+    text-align: center;
+
+}
 #banner p {
     text-align: center;
 }

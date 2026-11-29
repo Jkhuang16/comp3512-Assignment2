@@ -501,6 +501,9 @@ document.addEventListener("DOMContentLoaded", () => {
         //increse items and dollar value - a running global variable
         itemsInCart += quantity;
         cartDollarValue += product.price * quantity;
+        //updating the number by cart in the header
+        const cartCounter = document.querySelector("#cartCounter");
+        cartCounter.textContent = itemsInCart;
 
         displayShoppingCart();
         snackBarHandler(`You've added ${quantity} ${product.title} to the cart!`);
