@@ -76,14 +76,11 @@ p, h3 {
 
 
 /* Single Product View CSS */
-    #singleProductView{
+    #singleProductView img {
         /* making img 50% of the page width relative to its parent container */
-        img{
-            width: 50%;
-            height:auto
-        }
+        width: 50%;
+        height: auto
     }
-
     .tag {
         display: inline-block;
         padding: 0.3rem;
@@ -96,6 +93,7 @@ p, h3 {
         display: inline-block;
 
     }
+    /* CSS taken from google: product description box CSS styling */
     #singleProductDescription {
         box-sizing: border-box;
         padding: 24px;
