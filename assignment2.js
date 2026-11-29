@@ -619,7 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
             list.appendChild(li);
         }
 
-        /* Shopping Cart Summary Section */
+        /* shopping cart summary section */
         const method = document.querySelector("#shippingMethod");
         const dest = document.querySelector("#shippingDest");
         method.addEventListener("change", calcTotal);
@@ -627,6 +627,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const merchandiseAmount = document.querySelector("#merchandiseAmount");
         merchandiseAmount.textContent = `$${cartDollarValue.toFixed(2)}`
+
+        // check out button
+        checkoutBtn.addEventListener("click", () => {
+            // checks if user selected shipping choices
+            if (method.value === "" || dest.value === "") {
+                snackBarHandler("Please choose a shipping method and destination.")
+                return;
+            }
+            
+            shoppingCart.splice(0, shoppingCart.length);
+            itemsInCart = 0;
+            cartDollarValue = 0;
+            method.value = "";
+            dest.value = "";
+            displayShoppingCart();
+            calcTotal();
+            snackBarHandler("Thank you! Your order has been placed.");
+            showView("homeView")
+        })
 
     }
 
