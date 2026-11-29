@@ -31,32 +31,37 @@
             <section id="filter">
                 <h2>Departments</h2>
                 <!-- Name filter text box -->
-                <h3 class="accordion">Name</h3>
-                <div class="departmentName">
-                    <input type="text" id="nameFilter">
-                </div>
+                <h3 id="nameHeader">Name</h3>
+                    <div id="name">
+                        <input type="text" id="nameFilter">
+                    </div>
                 <!-- categories checkbox -->
-                <h3 class="accordion">Category</h3>
-                <ul id="categoryFilter">
-    
-                </ul>
-                <!-- ratings checkbox -->
-                <h3 class="accordion">Rating</h3>
-                <ul id="ratingFilter" class="ratingList">
-                    <li><input type="checkbox" name="rating" value="1">★</li>
-                    <li><input type="checkbox" name="rating" value="2">★★</li>
-                    <li><input type="checkbox" name="rating" value="3">★★★</li>
-                    <li><input type="checkbox" name="rating" value="4">★★★★</li>
-                    <li><input type="checkbox" name="rating" value="5">★★★★★</li>
-                </ul>
-    
-                <!-- price checkbox & textbox -->
-                <h3 class="accordion">Price</h3>
-                <div>
-                    <input type="checkbox" id="underCheck"> Under <input type="number" id="underPrice"><br>
-                    <input type="checkbox" id="overCheck"> Over <input type="number" id="overPrice">
+                <h3 id="categoryHeader">Category</h3>
+                <div id="category">
+                    <ul id="categoryFilter">
+                        <!-- dynamically generated in JS -->
+                    </ul>
                 </div>
-            </section>
+                <!-- ratings checkbox -->
+                <h3 id="ratingHeader">Rating</h3>
+                <div id="rating">
+                    <ul id="ratingFilter">
+                        <li><input type="checkbox" value="1">★</li>
+                        <li><input type="checkbox" value="2">★★</li>
+                        <li><input type="checkbox" value="3">★★★</li>
+                        <li><input type="checkbox" value="4">★★★★</li>
+                        <li><input type="checkbox" value="5">★★★★★</li>
+                    </ul>
+                </div>
+                <!-- price checkbox & textbox -->
+                <h3 id="priceHeader">Price</h3>
+                <div id="price">
+                    <ul id="priceFilter">
+                        <input type="checkbox" id="underCheck"> Under <input type="number" id="underPrice"><br>
+                        <input type="checkbox" id="overCheck"> Over <input type="number" id="overPrice">
+                    </ul>
+                </div>
+                </section>
             <!-- Sort Box with 3 categories -->
             <section id="sortBox">
                 <span>Sort</span>
@@ -156,7 +161,7 @@
   </main>
 
 <footer>
-    Footer: Link to github page - https://jkhuang16.github.io/comp3512-Assignment2/
+    <a href="https://github.com/Jkhuang16/comp3512-Assignment2" target="_blank">Link to github page</a>
 </footer>
 
 </body>

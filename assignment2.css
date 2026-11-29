@@ -70,11 +70,14 @@ p, h3 {
     grid-template-columns: repeat(auto-fit, 220px);
 }
 
+#ratingHeader, #nameHeader, #priceHeader, #categoryHeader{
+    cursor: pointer;
+}
 
 
 /* Single Product View CSS */
     #singleProductView{
-        /* making img 25% of the page width relative to its parent container */
+        /* making img 50% of the page width relative to its parent container */
         img{
             width: 50%;
             height:auto

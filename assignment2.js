@@ -149,6 +149,33 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    //Using delegation to handle click events for productSquare
+    const productSquare = document.querySelector("#products")
+    productSquare.addEventListener("click", (e) => {
+        //Verify user has clicked on image 
+        if (e.target && e.target.nodeName === "IMG") {
+            //  {"id": 1,}
+            const clickedId = Number(e.target.dataset.id);
+            const match = products.find(p => p.id === clickedId);
+            if (match) {
+                //Show single product information
+                showSingleProduct(match);
+                showView("singleProductView");
+            }
+        }
+
+        //Verify user has clicked on a button
+        if (e.target && e.target.nodeName === "BUTTON") {
+            const clickedId = Number(e.target.dataset.id);
+            // alert("Add to cart product ID: " + clickedId);
+            const match = products.find(p => p.id === clickedId);
+            if (match) {
+                updateItemInfo(match, 1);
+            }
+        }
+    });
+
+
     //function to dynamically populate the categories list in Browse View
     function populateCategories(productList) {
         const categoryList = document.querySelector("#categoryFilter");
@@ -322,33 +349,21 @@ document.addEventListener("DOMContentLoaded", () => {
         filterProducts();
     });
 
-    //Using delegation to handle click events for productSquare
-    const productSquare = document.querySelector("#products")
-    productSquare.addEventListener("click", (e) => {
-        //Verify user has clicked on image 
-        if (e.target && e.target.nodeName === "IMG") {
-            //  {"id": 1,}
-            const clickedId = Number(e.target.dataset.id);
-            const match = products.find(p => p.id === clickedId);
-            if (match) {
-                //Show single product information
-                showSingleProduct(match);
-                showView("singleProductView");
-            }
-        }
+    //Adding accordion style function to filters in Browse View
+    const name = document.querySelector("#nameHeader");
+    name.addEventListener("click", () => {
+        document.querySelector("#nameFilter").classList.toggle("hidden")});
+    const category = document.querySelector("#categoryHeader");
+    category.addEventListener("click", () => {
+        document.querySelector("#categoryFilter").classList.toggle("hidden")});
+    const rating = document.querySelector("#ratingHeader");
+    rating.addEventListener("click", () => {
+        document.querySelector("#ratingFilter").classList.toggle("hidden")});
+    const price = document.querySelector("#priceHeader");
+    price.addEventListener("click", () => {
+        document.querySelector("#priceFilter").classList.toggle("hidden")});
 
-        //Verify user has clicked on a button
-        if (e.target && e.target.nodeName === "BUTTON") {
-            const clickedId = Number(e.target.dataset.id);
-            // alert("Add to cart product ID: " + clickedId);
-            const match = products.find(p => p.id === clickedId);
-            if (match) {
-                updateItemInfo(match, 1);
-            }
-        }
-    });
 
-    
     //Displaying Single Product View using mostly JS and minimal HTML
     function showSingleProduct(product) {
         //show singleView and remove any children elements to only show a single product at a time, otherwise kept showing multiple items
@@ -549,8 +564,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const reviewerDetails = document.createElement("h4");
             reviewerDetails.textContent = `${eachItem.reviewerName} Email: ${eachItem.reviewerEmail}`;
             
-            //creating date element and formatting according to Intl.DateTimeFormat
-
+            //creating date element and formatting 
             const date = document.createElement("p");
             let getDate = new Date(eachItem.date);
             date.textContent = getDate.toLocaleDateString();
