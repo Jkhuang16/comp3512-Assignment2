@@ -55,23 +55,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     //Adding Event Listeners to header navigation bar for LOGO, HOME, BROWSE, CART
-        document.querySelector("#linkLogo").addEventListener("click", () => {
-            showView("homeView");
-        });
-        //HOME view
-        document.querySelector("#linkHome").addEventListener("click", () => {
-            showView("homeView");
-        });
-        //BROWSE view
-        document.querySelector("#linkBrowse").addEventListener("click", () => {
-            showView("browseView");
-        });
-        //SHOPPING CART view
-        document.querySelector("#linkCart").addEventListener("click", () => {
-            showView("shoppingCartView");
-            displayShoppingCart();
+    document.querySelector("#linkLogo").addEventListener("click", () => {
+        showView("homeView");
+    });
+    //HOME view
+    document.querySelector("#linkHome").addEventListener("click", () => {
+        showView("homeView");
+    });
+    //BROWSE view
+    document.querySelector("#linkBrowse").addEventListener("click", () => {
+        showView("browseView");
+    });
+    //SHOPPING CART view
+    document.querySelector("#linkCart").addEventListener("click", () => {
+        showView("shoppingCartView");
+        displayShoppingCart();
 
-        });
+    });
+    
+    // shopping cart shipping and summary
+    const method = document.querySelector("#shippingMethod");
+    const dest = document.querySelector("#shippingDest");
+    method.addEventListener("change", calcTotal);
+    dest.addEventListener("change", calcTotal);
+    
+    // check out button handling
+    document.querySelector("#checkoutBtn").addEventListener("click", () => {
+        // checks if user selected shipping choices
+        if (method.value === "" || dest.value === "") {
+            snackBarHandler("Please choose a shipping method and destination.")
+            return;
+        }
+        
+        shoppingCart.splice(0, shoppingCart.length);
+        itemsInCart = 0;
+        cartDollarValue = 0;
+        method.value = "";
+        dest.value = "";
+        displayShoppingCart();
+        calcTotal();
+        snackBarHandler("Thank you! Your order has been placed.");
+        showView("homeView")
+    })
 
     //About Us Dialog/Popup - Adding popup and close
     const aboutBtn = document.querySelector("#about");
@@ -561,7 +586,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     //function to display the cart 
     function displayShoppingCart() {
-        /* Shopping Cart Items List Section */
+        // shopping cart items list section
         const list = document.querySelector("#shoppingCartList");
         list.replaceChildren();
         //removing dot infront of list
@@ -619,33 +644,8 @@ document.addEventListener("DOMContentLoaded", () => {
             list.appendChild(li);
         }
 
-        /* shopping cart summary section */
-        const method = document.querySelector("#shippingMethod");
-        const dest = document.querySelector("#shippingDest");
-        method.addEventListener("change", calcTotal);
-        dest.addEventListener("change", calcTotal);
-
         const merchandiseAmount = document.querySelector("#merchandiseAmount");
         merchandiseAmount.textContent = `$${cartDollarValue.toFixed(2)}`
-
-        // check out button
-        checkoutBtn.addEventListener("click", () => {
-            // checks if user selected shipping choices
-            if (method.value === "" || dest.value === "") {
-                snackBarHandler("Please choose a shipping method and destination.")
-                return;
-            }
-            
-            shoppingCart.splice(0, shoppingCart.length);
-            itemsInCart = 0;
-            cartDollarValue = 0;
-            method.value = "";
-            dest.value = "";
-            displayShoppingCart();
-            calcTotal();
-            snackBarHandler("Thank you! Your order has been placed.");
-            showView("homeView")
-        })
 
     }
 

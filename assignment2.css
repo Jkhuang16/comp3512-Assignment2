@@ -233,3 +233,17 @@ p, h3 {
     display: none;
 }
 
+#snackbar {
+  min-width: 250px;
+  background-color: #333; 
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);  
+  color: #fff; 
+  text-align: center; 
+  border-radius: 12px;
+  padding: 16px; 
+  position: fixed;
+  z-index: 1; 
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
