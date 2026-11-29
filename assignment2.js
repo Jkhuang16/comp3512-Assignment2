@@ -754,6 +754,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let removeTitle = "";
         for (let item of shoppingCart) {
             if(item.id == id){
+                //decrease items and dollar value - a running global variable
+                itemsInCart -= item.quantity;
+                cartDollarValue -= item.price * item.quantity;
                 removeTitle = item.title;
                 shoppingCart.splice(foundItem, 1);
                 break;
@@ -761,7 +764,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 foundItem++;
             }
         }
-
+        
+        //updating total cart number in header
+        const cartCounter = document.querySelector("#cartCounter");
+        cartCounter.textContent = itemsInCart;
         displayShoppingCart();
         calcTotal();
         snackBarHandler(`You've removed ${removeTitle} from the cart!`);
